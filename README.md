@@ -1,110 +1,55 @@
-<!-- ===== THEME-AWARE HERO BANNER ===== -->
-<!-- GitHub automatically shows dark.svg in dark mode and light.svg in light mode -->
+<a href="https://ayham.axentrix.dev"><img src="assets/hero.svg" width="100%" alt="Ayham Al-Salem, founder of AxentriX in Beirut. I engineer the systems a business actually runs on."></a>
+
+### About
+
+Most businesses outgrow their tools long before they notice. I started **[AxentriX](https://axentrix.dev)** in Beirut to fix that gap: the spreadsheets, WhatsApp groups and copy-paste that quietly become “the system”.
+
+I work as one engineer across the whole stack. I sit with the business, map how it really runs, then design and build the system that should exist.
+
+### Systems
+
+<table>
+  <tr>
+    <td width="72"><a href="https://ayham.axentrix.dev/systems/pox"><img src="assets/icons/pox.png" width="56" alt="PoX"></a></td>
+    <td><b><a href="https://ayham.axentrix.dev/systems/pox">PoX</a></b> · App · by AxentriX<br>Point of sale for any shop, on the phone already in your pocket.<br><sub>In daily use</sub></td>
+  </tr>
+  <tr>
+    <td><a href="https://axentrix.dev"><img src="assets/icons/axentrix.png" width="56" alt="AxentriX"></a></td>
+    <td><b><a href="https://axentrix.dev">AxentriX</a></b> · Platform<br>Custom business systems, engineered around how a business actually works.<br><sub>Live</sub></td>
+  </tr>
+  <tr>
+    <td><img src="assets/icons/ser.png" width="56" alt="Salem Elite Realty"></td>
+    <td><b>Salem Elite Realty</b> · Real estate<br>Property platform.<br><sub>Next version in progress</sub></td>
+  </tr>
+  <tr>
+    <td><img src="assets/icons/justmove.png" width="56" alt="JustMove"></td>
+    <td><b>JustMove</b> · Commerce<br>E-commerce platform.<br><sub>Next version in progress</sub></td>
+  </tr>
+</table>
+
+### How I work
+
+Before I build anything, I map what should exist.
+
+**Discover**: a free call to learn the problem, who it hurts and how it works today.<br>
+**Blueprint**: a fixed-price plan of the system that should exist, credited if we build.<br>
+**Engineer**: I build it and deploy it inside the business.<br>
+**Evolve**: it keeps improving as the business grows.
+
+**Built with** `Next.js` · `TypeScript` · `Tailwind` · `Supabase` · `Cloudflare` · `PostgreSQL` · `OpenAI API` · `n8n`
+
+### Activity
+
+<img src="assets/stats.svg" width="100%" alt="Contributions, streaks, repositories and languages, private work included">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ax04s/ax04s/main/dark.svg?v=2">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ax04s/ax04s/main/light.svg?v=2">
-  <img alt="Ayham Al-Salem" src="https://raw.githubusercontent.com/ax04s/ax04s/main/light.svg?v=2">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ax04s/ax04s/output/github-snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ax04s/ax04s/output/github-snake.svg">
+  <img width="100%" alt="A snake eating the contribution graph" src="https://raw.githubusercontent.com/ax04s/ax04s/output/github-snake.svg">
 </picture>
 
-<!-- ===== ABOUT ===== -->
+### Have a problem worth solving?
 
-## About
+Tell me what isn’t working. I reply within a day.
 
-I run **AxentriX**, a digital systems agency based in Beirut. I design and build the full stack for SMEs, real estate firms, and retail brands across Lebanon and the Gulf — from the interface down to the database.
-
-My work is centered on one idea: a business needs more than a website — it needs a system. I build that system myself, end to end, on a single consistent stack.
-
-<br>
-
-## Current Focus
-
-- Business systems & client portals for AxentriX clients
-- AI-assisted automation for onboarding and document workflows
-- Full-stack web development — Next.js, Firebase, Vercel
-- Scalable architecture for multi-client SaaS-style platforms
-
-<br>
-
-## Tech Stack
-
-**Frontend**
-`Next.js` · `React` · `TypeScript` · `Tailwind CSS`
-
-**Backend**
-`Node.js` · `Python` · `GraphQL`
-
-**Database**
-`Firebase (Firestore)` · `MongoDB` · `Supabase` · `Redis`
-
-**Cloud**
-`Vercel` · `Google Search Console`
-
-**AI**
-`AI-assisted automation workflows` · `LLM-integrated tooling`
-
-**Tools**
-`Git` · `Linux` · `Photoshop`
-
-<br>
-
-## Featured Projects
-
-**[Axentrix-MVP](https://github.com/ax04s/Axentrix-MVP)**
-Official AxentriX production platform.
-
-**[Portfolio](https://github.com/ax04s/Portfolio)**
-Personal engineering portfolio and CV.
-
-
-**[Salem Elite Realty](https://github.com/ax04s/salem-elite-realty)**
-Real estate platform with a full brand identity system.
-
-<!-- ===== GITHUB STATS ===== -->
-
-<div align="center">
-
-<!-- Streak — full width -->
-<img width="100%" src="https://raw.githubusercontent.com/ax04s/ax04s/main/profile-summary-card-output/streak-stats.svg" alt="Ayham's streak" />
-
-<br/>
-
-<!-- Stats + Top languages — generated by GitHub Actions, no rate limit -->
-<img width="49%" src="https://raw.githubusercontent.com/ax04s/ax04s/main/profile-summary-card-output/github_dark/3-stats.svg" alt="Ayham's GitHub stats" />
-<img width="49%" src="https://raw.githubusercontent.com/ax04s/ax04s/main/profile-summary-card-output/github_dark/2-most-commit-language.svg" alt="Top languages" />
-
-</div>
-
-<!-- ===== CONTRIBUTION SNAKE ===== -->
-
-<div align="center">
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ax04s/ax04s/output/github-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ax04s/ax04s/output/github-snake.svg" />
-  <img alt="Snake eating my contributions" src="https://raw.githubusercontent.com/ax04s/ax04s/output/github-snake.svg" />
-</picture>
-
-</div>
-
-<!-- ===== END SNAKE ===== -->
-
-<!-- ===== SOCIAL BADGES ===== -->
-<br/>
-<div align="center">
-
-<a href="https://linkedin.com/in/ax04s">
-  <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-</a>
-&nbsp;&nbsp;
-<a href="https://instagram.com/ax04s">
-  <img src="https://img.shields.io/badge/Instagram-050810?style=for-the-badge&logo=instagram&logoColor=818CF8&labelColor=050810" alt="Instagram" />
-</a>
-&nbsp;&nbsp;
-<a href="mailto:contact@axentrix.com">
-  <img src="https://img.shields.io/badge/Email-050810?style=for-the-badge&logo=gmail&logoColor=00D4FF&labelColor=050810" alt="Email" />
-</a>
-
-</div>
-
-<!-- ===== END SOCIAL BADGES ===== -->
+[ayham.axentrix.dev](https://ayham.axentrix.dev) · [ayham@axentrix.dev](mailto:ayham@axentrix.dev) · [LinkedIn](https://linkedin.com/in/ax04s) · [Instagram](https://instagram.com/ax04s)

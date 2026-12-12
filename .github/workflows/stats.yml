@@ -1,0 +1,41 @@
+name: Stats card
+
+# Redraws assets/stats.svg once a day. Add a METRICS_TOKEN secret (fine-grained,
+# all repositories, read-only metadata) so repositories and languages include
+# private work; without it they cover public repositories only.
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/stats.py, .github/workflows/stats.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stats-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet fonttools brotli
+      - name: Draw the card
+        env:
+          GH_TOKEN: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
+          HAS_METRICS_TOKEN: ${{ secrets.METRICS_TOKEN != '' }}
+        run: python scripts/stats.py assets/stats.svg
+      - name: Commit if it changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/stats.svg
+          git diff --staged --quiet || (git commit -m "Update stats card [skip ci]" && git push)
