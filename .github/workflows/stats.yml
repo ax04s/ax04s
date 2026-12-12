@@ -8,7 +8,7 @@ on:
     - cron: "17 3 * * *"
   workflow_dispatch:
   push:
-    branches: [main, profile-refresh]  # TEMP: test run on the PR branch
+    branches: [main]
     paths: [scripts/stats.py, .github/workflows/stats.yml]
 
 permissions:
