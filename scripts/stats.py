@@ -163,8 +163,12 @@ def card(days, repos, langs):
         (f"{total:,}", "", f"contributions {since}".strip()),
         (f"{current}", " day" if current == 1 else " days", "current streak"),
         (f"{longest}", " day" if longest == 1 else " days", "longest streak"),
-        (f"{len(repos)}", "", "repositories, private included" if PRIVATE else "public repositories"),
     ]
+    if repos:
+        kpis.append((f"{len(repos)}", "", "repositories, private included" if PRIVATE else "public repositories"))
+    else:  # no token and no public code yet: show this year instead of a zero
+        year = sum(n for d, n in days.items() if d.startswith(str(today.year)))
+        kpis.append((f"{year:,}", "", f"contributions in {today.year}"))
     col = (W - 2 * P) / len(kpis)
     vy, ly = y + 96, y + 136
     for i, (value, unit, label) in enumerate(kpis):
@@ -176,6 +180,19 @@ def card(days, repos, langs):
             out.append(text(sans, unit, 22, x + measure(serif, value, 64, -0.02), vy, TEXT2))
         out.append(text(sans, label, 17, x, ly, MUTED))
 
+    defs = ""
+    lyy = ly
+    if langs:
+        lyy, defs = draw_languages(out, ly, langs, W, P)
+    H = lyy + P - 8
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img">'
+            f'<title>Ayham Al-Salem on GitHub: {total:,} contributions, {current}-day current streak, '
+            f'{longest}-day longest streak</title><defs>{defs}</defs>'
+            f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="28" fill="{VOID}" stroke="{LINE}"/>'
+            f'{"".join(out)}</svg>')
+
+
+def draw_languages(out, ly, langs, W, P):
     y = ly + 64
     out.append(text(sansM, "LANGUAGES", 15, P, y, MUTED, 0.22))
     out.append(text(sans, "across private repositories too" if PRIVATE else "public repositories", 15, W - P, y, MUTED, anchor="end"))
@@ -207,13 +224,7 @@ def card(days, repos, langs):
         out.append(text(sans, name, 17, lx + 18, lyy, TEXT))
         out.append(text(sans, pct_s, 17, lx + 18 + measure(sans, name, 17) + 8, lyy, MUTED))
         lx += item_w + 32
-
-    H = lyy + P - 8
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img">'
-            f'<title>Ayham Al-Salem on GitHub: {total:,} contributions, {current}-day current streak, '
-            f'{longest}-day longest streak, {len(repos)} repositories</title><defs>{defs}</defs>'
-            f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="28" fill="{VOID}" stroke="{LINE}"/>'
-            f'{"".join(out)}</svg>')
+    return lyy, defs
 
 
 if __name__ == "__main__":
