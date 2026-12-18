@@ -1,8 +1,10 @@
 name: Stats card
 
-# Redraws assets/stats.svg once a day. Add a METRICS_TOKEN secret (fine-grained,
-# all repositories, read-only metadata) so repositories and languages include
-# private work; without it they cover public repositories only.
+# Redraws assets/stats.svg once a day, and writes the same numbers to
+# assets/activity.json, which https://ayham.axentrix.dev/api/activity serves.
+# Add a METRICS_TOKEN secret (fine-grained, all repositories, read-only metadata)
+# so repositories and languages include private work; without it they cover
+# public repositories only.
 on:
   schedule:
     - cron: "17 3 * * *"
@@ -32,10 +34,10 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
           HAS_METRICS_TOKEN: ${{ secrets.METRICS_TOKEN != '' }}
-        run: python scripts/stats.py assets/stats.svg
+        run: python scripts/stats.py assets/stats.svg assets/activity.json
       - name: Commit if it changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/stats.svg
+          git add assets/stats.svg assets/activity.json
           git diff --staged --quiet || (git commit -m "Update stats card [skip ci]" && git push)

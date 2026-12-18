@@ -1,5 +1,10 @@
 """Draws assets/stats.svg: contributions, streaks, repositories and languages.
 
+The same run writes assets/activity.json with the card's numbers and the last
+365 days of the contribution calendar. https://ayham.axentrix.dev/api/activity
+serves that file (ax04s/portfolio, worker/activity.ts), so the numbers there
+always match the card, and no token ever leaves this repository's secrets.
+
 Runs daily in .github/workflows/stats.yml. With the METRICS_TOKEN secret (a
 read-only token that can see private repositories) the repository count and
 the languages include private work; without it they cover public repositories
@@ -24,6 +29,7 @@ LOGIN = os.environ.get("PROFILE_LOGIN", "ax04s")
 TOKEN = os.environ["GH_TOKEN"]
 PRIVATE = os.environ.get("HAS_METRICS_TOKEN") == "true"
 OUT = sys.argv[1] if len(sys.argv) > 1 else "assets/stats.svg"
+OUT_JSON = sys.argv[2] if len(sys.argv) > 2 else "assets/activity.json"
 FONTS = "https://ayham.axentrix.dev/fonts/"
 UA = {"User-Agent": "ax04s-profile-stats"}
 
@@ -106,6 +112,19 @@ def languages(repos):
         for lang, size in api(f"/repos/{r['full_name']}/languages").items():
             total[lang] = total.get(lang, 0) + size
     return sorted(total.items(), key=lambda kv: -kv[1])
+
+
+def language_parts(langs):
+    """The five biggest languages, then "Other": what the card's bar and legend show."""
+    top = langs[:5]
+    rest = sum(n for _, n in langs[5:])
+    return [(name, n) for name, n in top] + ([("Other", rest)] if rest else [])
+
+
+def percent(n, size):
+    """A language's share as the card prints it: whole percent, one decimal under 1%."""
+    pct = n * 100 / size
+    return round(pct, 1) if pct < 1 else round(pct)
 
 
 # ---- Type --------------------------------------------------------------------
@@ -198,9 +217,7 @@ def draw_languages(out, ly, langs, W, P):
     out.append(text(sans, "across private repositories too" if PRIVATE else "public repositories", 15, W - P, y, MUTED, anchor="end"))
 
     size = sum(n for _, n in langs) or 1
-    top = langs[:5]
-    rest = sum(n for _, n in langs[5:])
-    parts = [(name, n) for name, n in top] + ([("Other", rest)] if rest else [])
+    parts = language_parts(langs)
 
     by = y + 26
     bw, gap, bx = W - 2 * P, 4, P
@@ -215,8 +232,7 @@ def draw_languages(out, ly, langs, W, P):
 
     lx, lyy = P, by + 52
     for i, (name, n) in enumerate(parts):
-        pct = n * 100 / size
-        pct_s = "<1%" if pct < 1 else f"{pct:.0f}%"
+        pct_s = "<1%" if n * 100 / size < 1 else f"{percent(n, size)}%"
         item_w = 18 + measure(sans, name, 17) + 8 + measure(sans, pct_s, 17)
         if lx + item_w > W - P:
             lx, lyy = P, lyy + 34
@@ -225,6 +241,26 @@ def draw_languages(out, ly, langs, W, P):
         out.append(text(sans, pct_s, 17, lx + 18 + measure(sans, name, 17) + 8, lyy, MUTED))
         lx += item_w + 32
     return lyy, defs
+
+
+# ---- JSON (/api/activity) ----------------------------------------------------
+def activity(days, repos, langs):
+    """The card's numbers, plus the last 365 days of the calendar, oldest first."""
+    first = next((d for d, n in days.items() if n), None)
+    current, longest = streaks(days)
+    size = sum(n for _, n in langs) or 1
+    last = dt.date.fromisoformat(max(days)) if days else dt.date.today()
+    year = [(last - dt.timedelta(days=i)).isoformat() for i in range(364, -1, -1)]
+    return {
+        "updated": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+        "since": first[:7] if first else None,
+        "contributions": sum(days.values()),
+        "currentStreak": current,
+        "longestStreak": longest,
+        "repos": len(repos),
+        "languages": [{"name": name, "pct": percent(n, size)} for name, n in language_parts(langs)],
+        "days": [{"date": d, "count": days.get(d, 0)} for d in year],
+    }
 
 
 if __name__ == "__main__":
@@ -238,4 +274,8 @@ if __name__ == "__main__":
     svg = card(days, repos, langs)
     os.makedirs(os.path.dirname(OUT) or ".", exist_ok=True)
     open(OUT, "w").write(svg)
+    os.makedirs(os.path.dirname(OUT_JSON) or ".", exist_ok=True)
+    with open(OUT_JSON, "w", encoding="utf-8") as f:
+        json.dump(activity(days, repos, langs), f, ensure_ascii=False, separators=(",", ":"))
+        f.write("\n")
     print(f"{OUT}: {sum(days.values())} contributions, {len(repos)} repos, {len(langs)} languages")
